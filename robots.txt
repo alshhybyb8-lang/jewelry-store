@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alshhybyb8-lang.github.io/jewelry-store/sitemap.xml
