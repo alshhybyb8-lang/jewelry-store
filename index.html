@@ -126,7 +126,7 @@ const S={
  bang:'<circle cx="50" cy="50" r="32" fill="none" stroke="url(#q)" stroke-width="9" stroke-dasharray="6 3"/><circle cx="50" cy="50" r="32" fill="none" stroke="#f3dc98" stroke-width="2"/>',
  ear:'<circle cx="32" cy="58" r="16" fill="none" stroke="url(#q)" stroke-width="5"/><circle cx="68" cy="58" r="16" fill="none" stroke="url(#q)" stroke-width="5"/><circle cx="32" cy="38" r="4" fill="#f3dc98"/><circle cx="68" cy="38" r="4" fill="#f3dc98"/>'
 };
-const fmt=n=>Number(n).toLocaleString('ar-LY')+' '+STORE.currency;
+const fmt=n=>Number(n).toLocaleString('en-US')+' '+STORE.currency;
 const d=new Date();
 document.getElementById('today').textContent='عروض '+d.toLocaleDateString('ar-LY',{weekday:'long',day:'numeric',month:'long'});
 document.getElementById('gold').innerHTML=GOLD.map(g=>`<div><span>سعر غرام ${esc(g.k)}</span><b>${esc(g.p)}</b></div>`).join('');
