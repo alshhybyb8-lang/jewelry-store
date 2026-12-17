@@ -112,7 +112,7 @@ footer{text-align:center;padding:14px;font-size:13.5px;color:var(--mute)}
 </div></section>
 <footer>الأسعار تتغير يومياً حسب سعر الذهب · مملكة الذهب سبها</footer>
 
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const D=window.STORE_DATA||{items:[],gram:{}};
