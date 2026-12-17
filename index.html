@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عروض المجوهرات اليومية</title>
+<meta name="claude:search" content="صفحة متجر مجوهرات إلكتروني باللغة العربية تعرض عروض اليوم وأسعار الذهب. يتصفح الزائر الخواتم والعقود والأساور والأقراط حسب الفئة ويطلب القطعة عبر واتساب. تصميم فاخر بلون عنابي داكن وذهبي. A daily jewelry deals storefront page in Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#140609);--ink:light-dark(#2a1015,#f6ece0);--wine:#4a0d1c;--gold:#c9a24a;--gold2:#e8cf8a;--card:light-dark(#fff,#220d12);--mute:light-dark(#7a5d55,#c4ab9c);--line:light-dark(#eadfcd,#3a1a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Amiri,serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--wine);color:#f6ece0;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.logo{font-family:Amiri,serif;font-size:24px;color:var(--gold2)}
+nav a{color:#f6ece0;text-decoration:none;font-size:15px;margin-inline-start:16px}
+</style>
+<nav><div class="wrap"><span class="logo">دار الذهب</span><div><a href="#offers">العروض</a><a href="#contact">تواصل</a></div></div></nav>
+
+<style>
+.hero{background:var(--wine);color:#f6ece0;padding:28px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);color:#fff}
+.hero p{color:#e9d6c6;max-width:34em}
+.date{display:inline-block;background:var(--gold);color:var(--wine);font-weight:700;padding:4px 14px;border-radius:99px;margin-bottom:14px}
+.gp{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.gp div{background:#ffffff14;border:1px solid #c9a24a66;border-radius:12px;padding:8px 14px}
+.gp b{display:block;font-size:22px;color:var(--gold2)}
+.gp span{font-size:13px;color:#e9d6c6}
+.hero svg{width:100%;max-height:340px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:220px;order:-1}}
+</style>
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="date" id="today"></span>
+  <h1>عروض اليوم على الذهب والمجوهرات</h1>
+  <p>قطع مختارة بأسعار خاصة تتجدد كل يوم. اطلب قطعتك مباشرة عبر واتساب.</p>
+  <div class="gp" id="gold"></div>
+ </div>
+ <svg viewBox="0 0 400 320" aria-label="عقد ذهبي بحجر كريم">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3dc98"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a22"/></linearGradient>
+  <radialGradient id="r"><stop offset="0" stop-color="#ff6b88"/><stop offset="1" stop-color="#8e0f2e"/></radialGradient></defs>
+  <circle cx="200" cy="150" r="140" fill="#ffffff08"/>
+  <path d="M60 40 Q200 260 340 40" fill="none" stroke="url(#g)" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M60 40 Q200 260 340 40" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+  <path d="M200 188 l-22 26 22 52 22-52z" fill="url(#g)"/>
+  <circle cx="200" cy="230" r="20" fill="url(#r)" stroke="url(#g)" stroke-width="5"/>
+  <circle cx="193" cy="223" r="5" fill="#fff" opacity=".7"/>
+  <g fill="#f3dc98"><circle cx="70" cy="250" r="3"/><circle cx="330" cy="230" r="4"/><circle cx="300" cy="280" r="2"/><circle cx="110" cy="290" r="2.5"/></g>
+ </svg>
+</div></header>
+
+<style>
+#offers{padding:36px 0 20px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.note{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:linear-gradient(160deg,#5a1426,#2a0710);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic svg{width:62%;height:auto}
+.off{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:var(--wine);font-weight:700;font-size:14px;padding:2px 10px;border-radius:8px}
+.b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.b h3{font-size:22px}
+.meta{font-size:14px;color:var(--mute)}
+.pr{display:flex;align-items:baseline;gap:10px;margin-top:auto}
+.pr b{font-size:22px;color:light-dark(#8e0f2e,#e8cf8a)}
+.pr s{color:var(--mute);font-size:15px}
+.buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;margin-top:8px}
+.c[data-out] .buy{background:var(--line);color:var(--mute);pointer-events:none}
+</style>
+<section id="offers"><div class="wrap">
+ <div class="head"><h2>تشكيلة العروض</h2><span class="note">المنتجات والأسعار المعروضة نموذجية للتجربة</span></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#contact{background:var(--wine);color:#f6ece0;padding:36px 0;margin-top:30px}
+#contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+#contact h2{color:var(--gold2);font-size:30px}
+#contact p{margin:4px 0;color:#e9d6c6}
+footer{text-align:center;padding:14px;font-size:13px;color:var(--mute)}
+</style>
+<section id="contact"><div class="wrap">
+ <div><h2>تواصل معنا</h2><p>للطلب أو الاستفسار عن المقاسات والأوزان.</p></div>
+ <div><p><b>واتساب:</b> <span id="wa">يُضاف رقمكم هنا</span></p><p><b>العنوان:</b> يُضاف عنوان المحل</p><p><b>ساعات العمل:</b> يومياً ١٠ صباحاً – ١٠ مساءً</p></div>
+</div></section>
+<footer>الأسعار قابلة للتغيير حسب سعر الذهب اليومي</footer>
+
+<script>
+{
+// ===== بيانات اليوم: تُحدَّث يومياً =====
+const STORE={whatsapp:"",currency:"د.ل"};
+const GOLD=[{k:"عيار 21",p:"—"},{k:"عيار 18",p:"—"}];
+const ITEMS=[
+ {n:"خاتم سوليتير",cat:"خواتم",w:"4.2 غ",k:"18",old:1650,price:1390,shape:"ring"},
+ {n:"عقد قلب الياقوت",cat:"عقود",w:"7.8 غ",k:"21",old:3200,price:2850,shape:"neck"},
+ {n:"إسوارة مبرومة",cat:"أساور",w:"12 غ",k:"21",old:4300,price:3950,shape:"bang"},
+ {n:"حلق دائري ناعم",cat:"أقراط",w:"3.1 غ",k:"18",old:980,price:840,shape:"ear"},
+ {n:"خاتم توينز",cat:"خواتم",w:"5 غ",k:"21",old:1900,price:1720,shape:"ring2"},
+ {n:"طقم عروس كامل",cat:"أطقم",w:"38 غ",k:"21",old:12500,price:11400,shape:"neck",out:true},
+];
+// =====================================
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G='<defs><linearGradient id="q" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3dc98"/><stop offset=".55" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a22"/></linearGradient></defs>';
+const S={
+ ring:'<ellipse cx="50" cy="62" rx="30" ry="26" fill="none" stroke="url(#q)" stroke-width="7"/><path d="M40 32l10-16 10 16-10 8z" fill="#fff" stroke="#e8cf8a" stroke-width="2"/>',
+ ring2:'<ellipse cx="42" cy="58" rx="24" ry="22" fill="none" stroke="url(#q)" stroke-width="6"/><ellipse cx="60" cy="62" rx="24" ry="22" fill="none" stroke="#e8cf8a" stroke-width="5"/>',
+ neck:'<path d="M14 14 Q50 80 86 14" fill="none" stroke="url(#q)" stroke-width="3"/><path d="M50 58c-8-10-20 0-10 10l10 10 10-10c10-10-2-20-10-10z" fill="#b0163c" stroke="url(#q)" stroke-width="3"/>',
+ bang:'<circle cx="50" cy="50" r="32" fill="none" stroke="url(#q)" stroke-width="9" stroke-dasharray="6 3"/><circle cx="50" cy="50" r="32" fill="none" stroke="#f3dc98" stroke-width="2"/>',
+ ear:'<circle cx="32" cy="58" r="16" fill="none" stroke="url(#q)" stroke-width="5"/><circle cx="68" cy="58" r="16" fill="none" stroke="url(#q)" stroke-width="5"/><circle cx="32" cy="38" r="4" fill="#f3dc98"/><circle cx="68" cy="38" r="4" fill="#f3dc98"/>'
+};
+const fmt=n=>Number(n).toLocaleString('ar-LY')+' '+STORE.currency;
+const d=new Date();
+document.getElementById('today').textContent='عروض '+d.toLocaleDateString('ar-LY',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('gold').innerHTML=GOLD.map(g=>`<div><span>سعر غرام ${esc(g.k)}</span><b>${esc(g.p)}</b></div>`).join('');
+if(STORE.whatsapp)document.getElementById('wa').textContent=STORE.whatsapp;
+const cats=['الكل',...new Set(ITEMS.map(i=>i.cat))];
+let cur='الكل';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+function draw(){
+ tabs.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ grid.innerHTML=ITEMS.filter(i=>cur==='الكل'||i.cat===cur).map(i=>{
+  const pct=i.old?Math.round((1-i.price/i.old)*100):0;
+  const msg=encodeURIComponent('مرحباً، أريد طلب: '+i.n+' بسعر '+fmt(i.price));
+  const link=STORE.whatsapp?`https://wa.me/${STORE.whatsapp.replace(/\D/g,'')}?text=${msg}`:`https://wa.me/?text=${msg}`;
+  return `<article class="c"${i.out?' data-out':''}><div class="pic">${pct>0?`<span class="off">خصم ${pct}٪</span>`:''}<svg viewBox="0 0 100 100" aria-hidden="true">${G}${S[i.shape]||S.ring}</svg></div>
+  <div class="b"><h3>${esc(i.n)}</h3><span class="meta">عيار ${esc(i.k)} · الوزن ${esc(i.w)}</span>
+  <div class="pr"><b>${fmt(i.price)}</b>${i.old?`<s>${fmt(i.old)}</s>`:''}</div>
+  <a class="buy" href="${link}">${i.out?'نفدت الكمية':'اطلب عبر واتساب'}</a></div></article>`}).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
+draw();
+}
+</script>
+</body>
+</html>
