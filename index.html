@@ -63,6 +63,15 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
 .gram b{font-size:22px;color:#fff}
 .gram small{font-size:13px;color:#e8e0c4}
 .scrap{margin-top:14px}.scrap h3{margin:0 0 -12px;font-size:15px;font-weight:800;color:var(--gold)}.scrap .gram div{background:#e9c46a1f;border-color:var(--gold)}.arw{display:block;font-size:14px;font-weight:800;margin-top:2px}.arw.up{color:#6fa8ff}.arw.dn{color:#ff6b6b}
+.sc{margin-top:28px;border:1.5px solid var(--gold);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#0a2b24}
+.scrap .sc h3{margin:0;font-size:19px;color:var(--gold)}
+.sc .k{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc .k button{font-weight:800;font-size:18px;min-height:48px;border-radius:12px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2)}
+.sc .k button[aria-pressed=true]{background:var(--gold);color:var(--green)}
+.sc input{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--gold);background:#ffffff14;color:#fff;font:800 22px Tajawal,sans-serif;text-align:center}
+.sc input::placeholder{color:#e8e0c4aa;font-size:18px}
+.sc .res{text-align:center;font-weight:700}
+.sc .res b{display:block;font-size:34px;color:var(--gold);font-weight:900;line-height:1.2}
 .fx{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .fx h3{margin:0;font-size:14.5px;font-weight:700;color:#e8e0c4;width:100%}
 .fx div{flex:1 1 130px;background:#e9c46a1f;border:1px solid var(--gold);border-radius:12px;padding:8px 12px}
@@ -78,7 +87,12 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
   <span class="upd" id="upd">أسعار اليوم</span>
   <div class="hlogo"><img src="logo.svg" alt=""><h1><span>مملكة الذهب</span><small>سبها</small></h1></div>
   <div class="gram" id="gram"></div>
-  <div class="scrap" id="scrap" hidden><h3>نشتري الكسر</h3><div class="gram" id="scrapG"></div></div>
+  <div class="scrap" id="scrap" hidden><h3>نشتري الكسر</h3><div class="gram" id="scrapG"></div>
+   <div class="sc" id="sc"><h3>احسب سعر كسرك</h3>
+    <div class="k" id="scK"></div>
+    <input id="scW" inputmode="decimal" placeholder="الوزن بالغرام" aria-label="وزن الكسر بالغرام" autocomplete="off">
+    <div class="res" aria-live="polite">تاخذ تقريباً<b id="scR">0 د.ل</b></div>
+   </div></div>
   <div class="fx" id="fx" hidden></div>
  </div>
  <div class="feat"><img id="featImg" alt="قطعة ذهب من معروضات مملكة الذهب سبها"></div>
@@ -154,7 +168,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=n=>Number(n).toLocaleString('en-US');
 if(D.updated)$('upd').textContent='أسعار '+new Date(D.updated).toLocaleDateString('ar-LY-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('gram').innerHTML=Object.entries(D.gram).map(([k,p])=>`<div><span>${esc(CAT[k]||k)}</span><b>${money(p)}</b> <small>د.ل/غ</small></div>`).join('');
-if(D.scrap&&Object.keys(D.scrap).length){const SN={ks21:'كسر عيار 21',ks18:'كسر عيار 18'},C=D.chg||{};$('scrapG').innerHTML=['ks21','ks18'].filter(k=>D.scrap[k]).map(k=>{const d=+C[k]||0;return `<div><span>${SN[k]}</span><b>${money(D.scrap[k])}</b> <small>د.ل/غ</small>${d?`<span class="arw ${d>0?'up':'dn'}">${d>0?'▲ طالع':'▼ نازل'} ${money(Math.abs(d))}</span>`:''}</div>`}).join('');$('scrap').hidden=false}
+if(D.scrap&&Object.keys(D.scrap).length){const SN={ks21:'كسر عيار 21',ks18:'كسر عيار 18'},C=D.chg||{};$('scrapG').innerHTML=['ks21','ks18'].filter(k=>D.scrap[k]).map(k=>{const d=+C[k]||0;return `<div><span>${SN[k]}</span><b>${money(D.scrap[k])}</b> <small>د.ل/غ</small>${d?`<span class="arw ${d>0?'up':'dn'}">${d>0?'▲ طالع':'▼ نازل'} ${money(Math.abs(d))}</span>`:''}</div>`}).join('');$('scrap').hidden=false;
+ let sk=D.scrap.ks21?'ks21':'ks18';
+ const num=v=>{const t=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[٫,،]/g,'.').trim(),n=Number(t);return t&&isFinite(n)&&n>0?n:0};
+ const calc=()=>{$('scR').textContent=money(Math.round(num($('scW').value)*(D.scrap[sk]||0)))+' د.ل'};
+ const keys=()=>{$('scK').innerHTML=['ks21','ks18'].filter(k=>D.scrap[k]).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sk}">${SN[k].replace('كسر ','')}</button>`).join('')};
+ $('scK').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sk=b.dataset.k;keys();calc()}});
+ $('scW').addEventListener('input',calc);keys();calc()}
 if(D.fx&&(D.fx.usd||D.fx.eur)){$('fx').innerHTML='<h3>أسعار العملات اليوم</h3>'+[['usd','💵 الدولار الأمريكي'],['eur','💶 اليورو']].filter(([k])=>D.fx[k]).map(([k,n])=>`<div><span>${n}</span><b>${esc(D.fx[k])}</b> <small>دينار ليبي</small></div>`).join('');$('fx').hidden=false}
 const feat=D.items.find(x=>x.cat==='sa21')||D.items[0];if(feat)$('featImg').src=feat.img;
 const cats=['all',...Object.keys(CAT).filter(k=>D.items.some(x=>x.cat===k))];
