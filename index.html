@@ -90,9 +90,9 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
   <div class="gram" id="gram"></div>
   <div class="scrap" id="scrap" hidden><h3>نشتري الكسر</h3><div class="gram" id="scrapG"></div>
    <div class="sc" id="sc"><h3>احسب سعر كسرك</h3>
-    <p class="sch">اختار العيار 18 أو 21، واكتب الوزن في الخانة، ويطلع لك السعر تحت.</p>
-    <div class="k" id="scK"></div>
-    <input id="scW" inputmode="decimal" placeholder="الوزن بالغرام" aria-label="وزن الكسر بالغرام" autocomplete="off">
+    <p class="sch">اختار العيار واكتب الوزن، ويطلع لك السعر.</p>
+    <div class="row"><div class="k" id="scK"></div>
+    <input id="scW" inputmode="decimal" placeholder="الوزن بالغرام" aria-label="وزن الكسر بالغرام" autocomplete="off"></div>
     <div class="res" aria-live="polite">تاخذ تقريباً<b id="scR">0 د.ل</b></div>
    </div></div>
   <div class="fx" id="fx" hidden></div>
@@ -202,5 +202,29 @@ draw();
 </script>
 <!-- Private visitor stats (GoatCounter): only the owner sees them at mamlakat-sabha.goatcounter.com -->
 <script data-goatcounter="https://mamlakat-sabha.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+/* compact prices: Saudi 21 full width, the rest two by two */
+#gram,#scrapG{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+#gram div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+#gram div:first-child span{margin-inline-end:auto}
+#gram div:first-child span{display:inline;font-size:15.5px;font-weight:800;color:var(--gold2)}
+#gram div:first-child b{font-size:26px}
+.gram div{padding:6px 12px}
+.gram b{font-size:20px}
+.scrap{margin-top:12px}
+.scrap h3{margin:0 0 -6px}
+@media(min-width:761px){#gram{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* smaller calculator */
+.sc .row{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
+.sc .k{display:contents}
+.sc{margin-top:12px;padding:10px 12px;gap:6px;border-radius:12px}
+.scrap .sc h3{font-size:16px}
+.sc .sch{margin:-6px 0 0;font-size:13.5px;line-height:1.5;font-weight:700}
+.sc .k button{min-height:42px;font-size:15px;border-radius:10px}
+.sc input{min-height:42px;font-size:18px;border-radius:10px}
+.sc input::placeholder{font-size:13.5px}
+.sc .res{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:14px}
+.sc .res b{display:inline;font-size:24px}
+</style>
 </body>
 </html>
