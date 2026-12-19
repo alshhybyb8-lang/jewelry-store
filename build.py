@@ -8,6 +8,7 @@ for x in sorted([i for i in show['items'] if not i.get('del') and not i.get('sol
     fee=x.get('fee') or 0
     total=round(x['w']*p+fee if x.get('ft')=='pc' else x['w']*(p+fee),2)
     items.append({'id':x['id'],'img':'img/%s.jpg'%x['img'],'cat':x['item'],'name':'' if x.get('name')=='قطعة' else x.get('name',''),'w':x['w'],'price':round(total)})
-out={'updated':pr['u'],'gram':{k:P[k] for k in ['sa21','it18','lb18','us21','us18'] if k in P},'items':items}
+fx=json.load(open('fx.json')) if __import__('os').path.exists('fx.json') else {}
+out={'fx':{k:fx[k] for k in ('usd','eur') if fx.get(k)},'updated':pr['u'],'gram':{k:P[k] for k in ['sa21','it18','lb18','us21','us18'] if k in P},'items':items}
 open(sys.argv[1],'w').write('window.STORE_DATA='+json.dumps(out,ensure_ascii=False)+';\n')
 print(len(items),'pieces')
