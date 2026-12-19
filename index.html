@@ -64,7 +64,7 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
 .gram small{font-size:13px;color:#e8e0c4}
 .scrap{margin-top:14px}.scrap h3{margin:0 0 -12px;font-size:15px;font-weight:800;color:var(--gold)}.scrap .gram div{background:#e9c46a1f;border-color:var(--gold)}.arw{display:block;font-size:14px;font-weight:800;margin-top:2px}.arw.up{color:#6fa8ff}.arw.dn{color:#ff6b6b}
 .sc{margin-top:28px;border:1.5px solid var(--gold);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#0a2b24}
-.scrap .sc h3{margin:0;font-size:19px;color:var(--gold)}
+.sc h3{margin:0;color:var(--gold);margin:0;font-size:19px;color:var(--gold)}
 .sc .k{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sc .k button{font-weight:800;font-size:18px;min-height:48px;border-radius:12px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2)}
 .sc .k button[aria-pressed=true]{background:var(--gold);color:var(--green)}
@@ -88,13 +88,7 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
   <span class="upd" id="upd">أسعار اليوم</span>
   <div class="hlogo"><img src="logo.svg" alt=""><h1><span>مملكة الذهب</span><small>سبها</small></h1></div>
   <div class="gram" id="gram"></div>
-  <div class="scrap" id="scrap" hidden><h3>نشتري الكسر</h3><div class="gram" id="scrapG"></div>
-   <div class="sc" id="sc"><h3>احسب سعر كسرك</h3>
-    <p class="sch">اختار العيار واكتب الوزن، ويطلع لك السعر.</p>
-    <div class="row"><div class="k" id="scK"></div>
-    <input id="scW" inputmode="decimal" placeholder="الوزن بالغرام" aria-label="وزن الكسر بالغرام" autocomplete="off"></div>
-    <div class="res" aria-live="polite">تاخذ تقريباً<b id="scR">0 د.ل</b></div>
-   </div></div>
+  <div class="scrap" id="scrap" hidden><h3>نشتري الكسر</h3><div class="gram" id="scrapG"></div></div>
   <div class="fx" id="fx" hidden></div>
  </div>
  <div class="feat"><img id="featImg" alt="قطعة ذهب من معروضات مملكة الذهب سبها"></div>
@@ -124,6 +118,19 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
 </div></section>
 
 <style>
+#calc{background:var(--green);color:var(--gold2);padding:22px 0;margin-top:24px}
+#calc .sc{max-width:560px;margin:0 auto}
+</style>
+<section id="calc" hidden><div class="wrap">
+ <div class="sc" id="sc"><h3>احسب سعر كسرك</h3>
+    <p class="sch">اختار العيار واكتب الوزن، ويطلع لك السعر.</p>
+    <div class="row"><div class="k" id="scK"></div>
+    <input id="scW" inputmode="decimal" placeholder="الوزن بالغرام" aria-label="وزن الكسر بالغرام" autocomplete="off"></div>
+    <div class="res" aria-live="polite">تاخذ تقريباً<b id="scR">0 د.ل</b></div>
+   </div>
+</div></section>
+
+<style>
 #box{position:fixed;inset:0;z-index:20;background:#0c352cf2;overflow:auto;padding:16px;display:flex;align-items:flex-start;justify-content:center}
 #box[hidden]{display:none}
 .bx{background:var(--card);border-radius:16px;max-width:520px;width:100%;overflow:hidden;margin:auto}
@@ -138,7 +145,7 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
 <div id="box" role="dialog" aria-modal="true" hidden></div>
 
 <style>
-#contact{background:var(--green);color:var(--gold2);padding:34px 0;margin-top:30px}
+#contact{background:var(--green);color:var(--gold2);padding:34px 0;margin-top:0;border-top:1px solid #e9c46a44}
 #contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;align-items:center}
 #contact h2{color:var(--gold);font-size:32px}
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}
@@ -170,7 +177,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=n=>Number(n).toLocaleString('en-US');
 if(D.updated)$('upd').textContent='أسعار '+new Date(D.updated).toLocaleDateString('ar-LY-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('gram').innerHTML=Object.entries(D.gram).map(([k,p])=>`<div><span>${esc(CAT[k]||k)}</span><b>${money(p)}</b> <small>د.ل/غ</small></div>`).join('');
-if(D.scrap&&Object.keys(D.scrap).length){const SN={ks21:'كسر عيار 21',ks18:'كسر عيار 18'},C=D.chg||{};$('scrapG').innerHTML=['ks21','ks18'].filter(k=>D.scrap[k]).map(k=>{const d=+C[k]||0;return `<div><span>${SN[k]}</span><b>${money(D.scrap[k])}</b> <small>د.ل/غ</small>${d?`<span class="arw ${d>0?'up':'dn'}">${d>0?'▲ طالع':'▼ نازل'} ${money(Math.abs(d))}</span>`:''}</div>`}).join('');$('scrap').hidden=false;
+if(D.scrap&&Object.keys(D.scrap).length){const SN={ks21:'كسر عيار 21',ks18:'كسر عيار 18'},C=D.chg||{};$('scrapG').innerHTML=['ks21','ks18'].filter(k=>D.scrap[k]).map(k=>{const d=+C[k]||0;return `<div><span>${SN[k]}</span><b>${money(D.scrap[k])}</b> <small>د.ل/غ</small>${d?`<span class="arw ${d>0?'up':'dn'}">${d>0?'▲ طالع':'▼ نازل'} ${money(Math.abs(d))}</span>`:''}</div>`}).join('');$('scrap').hidden=false;$('calc').hidden=false;
  let sk=D.scrap.ks21?'ks21':'ks18';
  const num=v=>{const t=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[٫,،]/g,'.').trim(),n=Number(t);return t&&isFinite(n)&&n>0?n:0};
  const calc=()=>{$('scR').textContent=money(Math.round(num($('scW').value)*(D.scrap[sk]||0)))+' د.ل'};
@@ -217,8 +224,8 @@ draw();
 /* smaller calculator */
 .sc .row{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
 .sc .k{display:contents}
-.sc{margin-top:12px;padding:10px 12px;gap:6px;border-radius:12px}
-.scrap .sc h3{font-size:16px}
+.sc{padding:10px 12px;gap:6px;border-radius:12px}
+.sc h3{margin:0;color:var(--gold);font-size:16px}
 .sc .sch{margin:-6px 0 0;font-size:13.5px;line-height:1.5;font-weight:700}
 .sc .k button{min-height:42px;font-size:15px;border-radius:10px}
 .sc input{min-height:42px;font-size:18px;border-radius:10px}
