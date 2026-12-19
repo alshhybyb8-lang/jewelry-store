@@ -51,7 +51,11 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
 .hero{background:radial-gradient(circle at 20% 30%,var(--green2),var(--green) 70%);color:var(--gold2);padding:34px 0 38px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
 .hero h1{font-size:clamp(36px,6vw,54px);color:var(--gold)}
-.hero p{margin:10px 0 0;font-size:17px;color:#e8e0c4}
+.hlogo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:6px 0 4px}
+.hlogo img{width:clamp(120px,30vw,160px);height:auto}
+.hero .hlogo h1{display:flex;flex-direction:column;align-items:center;font-family:"Reem Kufi",Tajawal,sans-serif;font-size:clamp(44px,12vw,62px);line-height:1.2;color:var(--gold)}
+.hlogo small{display:flex;align-items:center;gap:14px;font-family:Tajawal,sans-serif;font-weight:800;font-size:28px;color:var(--gold2)}
+.hlogo small::before,.hlogo small::after{content:"";width:60px;border-top:2px solid var(--gold)}
 .upd{display:inline-block;margin-bottom:12px;border:1px solid var(--gold);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
 .gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:20px}
 .gram div{background:#ffffff10;border:1px solid #e9c46a55;border-radius:12px;padding:8px 12px}
@@ -72,8 +76,7 @@ nav a{color:var(--gold2);text-decoration:none;font-weight:700;margin-inline-star
 <header class="hero"><div class="wrap">
  <div>
   <span class="upd" id="upd">أسعار اليوم</span>
-  <h1>ذهب ومجوهرات بأسعار اليوم</h1>
-  <p>تفرّج على القطع المعروضة في المحل بصورها وأوزانها وأسعارها المحدّثة، واطلب قطعتك مباشرة عبر واتساب.</p>
+  <div class="hlogo"><img src="logo.svg" alt=""><h1><span>مملكة الذهب</span><small>سبها</small></h1></div>
   <div class="gram" id="gram"></div>
   <div class="scrap" id="scrap" hidden><h3>نشتري الكسر</h3><div class="gram" id="scrapG"></div></div>
   <div class="fx" id="fx" hidden></div>
